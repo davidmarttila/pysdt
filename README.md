@@ -17,7 +17,7 @@ Most of the SDT functionality is available in the bindings, **except for**
 
 ## Installation
 
-PyPI provides wheels for CPython 3.10 through 3.15 on Linux, macOS, and Windows. CPython 3.12 and newer use the same stable-ABI wheel.
+PyPI provides wheels for CPython 3.10 through 3.15 on Linux, macOS, and Windows. Standard CPython 3.12 and newer use the same stable-ABI wheel. Free-threaded CPython 3.14t and 3.15t have separate wheels. Importing the native extension enables the GIL.
 
 ```
 pip install pysdt
