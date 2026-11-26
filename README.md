@@ -17,7 +17,7 @@ Most of the SDT functionality is available in the bindings, **except for**
 
 ## Installation
 
-Packaged wheels are available for Linux, MacOS and Windows.
+PyPI provides wheels for CPython 3.10 through 3.15 on Linux, macOS, and Windows. CPython 3.12 and newer use the same stable-ABI wheel.
 
 ```
 pip install pysdt
@@ -26,7 +26,7 @@ pip install pysdt
 Alternatively, you can build the bindings yourself. The SDT is included as a submodule in this repository (with slight modifications to ensure MSVC compatibility). Two submodules of the SDT itself will need to be initialized as well.
 
 ```
-git clone git@github.com:dsuedholt/pysdt.git
+git clone git@github.com:davidmarttila/pysdt.git
 cd pysdt && git submodule update --init SDT
 cd SDT && git submodule update --init 3rdparty/json-builder 3rdparty/json-parser
 cd .. && pip install .

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["scikit-build-core >=0.10", "nanobind @ git+https://github.com/wjakob/nanobind@master"]
+requires = ["scikit-build-core>=0.11.6", "nanobind>=3.0.1"]
 build-backend = "scikit_build_core.build"
 
 [project]
@@ -14,12 +14,18 @@ authors = [
 classifiers = [
     "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
     "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Multimedia :: Sound/Audio :: Sound Synthesis"
 ]
 dependencies = ["numpy>=1.25"]
 
 [project.urls]
-Homepage = "https://github.com/dsuedholt/pysdt"
+Homepage = "https://github.com/davidmarttila/pysdt"
 
 [tool.scikit-build]
 # Protect the configuration against future changes in scikit-build-core
@@ -32,13 +38,13 @@ build-dir = "build/{wheel_tag}"
 wheel.py-api = "cp312"
 
 sdist.exclude = [".github"]
-sdist.cmake = true
 
 [tool.cibuildwheel]
 # Necessary to see build output from the actual compilation
 build-verbosity = 1
 build-frontend = "build[uv]"
-skip = ["pp*", "*musllinux*"]
+build = "cp3{10,11,12,13,14,15}-*"
+skip = "*musllinux*"
 
 test-command = "pytest {project}/tests"
 test-requires = "pytest"
